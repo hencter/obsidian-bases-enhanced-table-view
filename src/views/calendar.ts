@@ -1,31 +1,31 @@
 import {
-  BasesAllOptions,
   BasesEntry,
   BasesPropertyId,
   Notice,
   parsePropertyId,
   QueryController,
+  ViewOption,
 } from 'obsidian';
 import { AtelierBaseView } from './shared';
 import { addDays, daysBetween, formatDay, formatMonth, parseDateValue, preserveTime, startOfMonth, toDateKey } from '../utils/date';
 
 export const CALENDAR_VIEW_ID = 'atelier-calendar';
 
-export const CALENDAR_VIEW_OPTIONS: BasesAllOptions[] = [
+export const CALENDAR_VIEW_OPTIONS: ViewOption[] = [
   {
     type: 'property',
     key: 'dateProperty',
     displayName: 'Date property',
     default: 'note.date',
     placeholder: 'Choose a date property',
-    filter: (propertyId) => parsePropertyId(propertyId).type !== 'file',
+    filter: (propertyId: BasesPropertyId) => parsePropertyId(propertyId).type !== 'file',
   },
   {
     type: 'property',
     key: 'endDateProperty',
     displayName: 'End date property',
     placeholder: 'Optional end date',
-    filter: (propertyId) => parsePropertyId(propertyId).type !== 'file',
+    filter: (propertyId: BasesPropertyId) => parsePropertyId(propertyId).type !== 'file',
   },
   {
     type: 'property',

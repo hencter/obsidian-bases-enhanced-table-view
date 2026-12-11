@@ -1,15 +1,14 @@
 import {
-  BasesAllOptions,
   BasesEntry,
   BasesPropertyId,
   QueryController,
-  parsePropertyId,
+  ViewOption,
 } from 'obsidian';
 import { AtelierBaseView } from './shared';
 
 export const GALLERY_VIEW_ID = 'atelier-gallery';
 
-export const GALLERY_VIEW_OPTIONS: BasesAllOptions[] = [
+export const GALLERY_VIEW_OPTIONS: ViewOption[] = [
   {
     type: 'property',
     key: 'coverProperty',
@@ -138,7 +137,7 @@ export class GalleryView extends AtelierBaseView {
     if (/^https?:\/\//i.test(raw)) return raw;
 
     const wikilink = raw.match(/!?\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/);
-    const linkPath = wikilink ? wikilink[1].trim() : raw;
+    const linkPath = wikilink?.[1]?.trim() || raw;
     const file = this.app.metadataCache.getFirstLinkpathDest(linkPath, entry.file.path);
     if (!file) return null;
 

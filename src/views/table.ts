@@ -1,16 +1,15 @@
 import {
-  BasesAllOptions,
   BasesEntry,
   BasesPropertyId,
   Menu,
-  parsePropertyId,
+  ViewOption,
   QueryController,
 } from 'obsidian';
 import { AtelierBaseView } from './shared';
 
 export const TABLE_VIEW_ID = 'atelier-table';
 
-export const TABLE_VIEW_OPTIONS: BasesAllOptions[] = [
+export const TABLE_VIEW_OPTIONS: ViewOption[] = [
   {
     type: 'toggle',
     key: 'wrapCells',
@@ -101,7 +100,7 @@ export class EnhancedTableView extends AtelierBaseView {
       });
 
       const resizeHandle = header.createDiv('ba-column-resize');
-      this.attachResizeHandle(resizeHandle, propertyId, colgroup.children[index] as HTMLTableColElement, widths);
+      this.attachResizeHandle(resizeHandle, propertyId, colgroup.children[index] as HTMLTableColElement);
     });
 
     const tbody = table.createEl('tbody');
@@ -192,14 +191,13 @@ export class EnhancedTableView extends AtelierBaseView {
     handle: HTMLElement,
     propertyId: BasesPropertyId,
     column: HTMLTableColElement,
-    currentWidths: Record<string, number>,
   ): void {
     handle.addEventListener('pointerdown', (event: PointerEvent) => {
       event.preventDefault();
       event.stopPropagation();
 
       const startX = event.clientX;
-      const startWidth = column.getBoundingClientRect().width || currentWidths[propertyId] || 180;
+      const startWidth = column.getBoundingClientRect().width || this.readWidths()[propertyId] || 180;
       let nextWidth = startWidth;
 
       const move = (moveEvent: PointerEvent): void => {
