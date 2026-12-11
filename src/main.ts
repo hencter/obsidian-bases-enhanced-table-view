@@ -27,7 +27,7 @@ export default class BasesAtelierPlugin extends Plugin {
     });
 
     if (!tableRegistered || !calendarRegistered || !galleryRegistered) {
-      new Notice('This plugin requires the Bases core plugin. Enable it, then reload.');
+      new Notice('This plugin requires the core database plugin to be enabled. Enable it, then reload.');
     }
   }
 }
