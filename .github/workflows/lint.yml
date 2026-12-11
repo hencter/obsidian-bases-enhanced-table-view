@@ -25,4 +25,14 @@ jobs:
             - run: npm ci
             - run: npm run build --if-present
             - run: npm run lint
-
+            - name: Package plugin files
+              if: github.event_name == 'push' && matrix.node-version == '22.x'
+              run: zip -j bases-atelier.zip main.js manifest.json styles.css
+            - name: Upload plugin package
+              if: github.event_name == 'push' && matrix.node-version == '22.x'
+              uses: actions/upload-artifact@v4
+              with:
+                  name: bases-atelier-${{ github.sha }}
+                  path: bases-atelier.zip
+                  if-no-files-found: error
+                  retention-days: 14

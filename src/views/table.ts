@@ -213,9 +213,9 @@ export class EnhancedTableView extends AtelierBaseView {
         this.config.set('columnWidths', next);
       };
 
-      document.addEventListener('pointermove', move);
-      document.addEventListener('pointerup', finish);
-      document.addEventListener('pointercancel', finish);
+      this.registerDomEvent(document, 'pointermove', move);
+      this.registerDomEvent(document, 'pointerup', finish);
+      this.registerDomEvent(document, 'pointercancel', finish);
     });
   }
 }
