@@ -1,9 +1,8 @@
 import {
-  BasesEntry,
   BasesPropertyId,
   Menu,
-  ViewOption,
   QueryController,
+  ViewOption,
 } from 'obsidian';
 import { AtelierBaseView } from './shared';
 
@@ -39,7 +38,8 @@ export class EnhancedTableView extends AtelierBaseView {
 
   onDataUpdated(): void {
     const shell = this.beginRender('ba-table-view');
-    const density = String(this.config.get('rowDensity') ?? 'comfortable');
+    const densityValue = this.config.get('rowDensity');
+    const density = typeof densityValue === 'string' ? densityValue : 'comfortable';
     shell.content.addClass('ba-density-' + density);
     if (this.config.get('wrapCells') === false) shell.content.addClass('ba-no-wrap');
     this.renderContent();

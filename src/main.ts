@@ -27,7 +27,7 @@ export default class BasesAtelierPlugin extends Plugin {
     });
 
     if (!tableRegistered || !calendarRegistered || !galleryRegistered) {
-      new Notice('Bases Atelier requires the Obsidian Bases core plugin. Enable Bases, then reload this plugin.');
+      new Notice('This plugin requires the Bases core plugin. Enable it, then reload.');
     }
   }
 }

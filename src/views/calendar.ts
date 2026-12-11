@@ -163,7 +163,8 @@ export class CalendarView extends AtelierBaseView {
     dateProperty: BasesPropertyId,
     endDateProperty: BasesPropertyId | null,
   ): void {
-    const weekStart = String(this.config.get('weekStart') ?? 'monday');
+    const weekStartValue = this.config.get('weekStart');
+    const weekStart = typeof weekStartValue === 'string' ? weekStartValue : 'monday';
     const startIndex = weekStart === 'sunday' ? 0 : 1;
     const firstDay = startOfMonth(this.monthCursor);
     const offset = (firstDay.getDay() - startIndex + 7) % 7;
@@ -268,7 +269,8 @@ export class CalendarView extends AtelierBaseView {
 
     try {
       await this.createFileForView(undefined, (frontmatter) => {
-        frontmatter[property.name] = dateKey;
+        const fields = frontmatter as Record<string, unknown>;
+        fields[property.name] = dateKey;
       });
     } catch (error) {
       console.error('[Bases Atelier] Failed to create note', error);
@@ -295,9 +297,10 @@ export class CalendarView extends AtelierBaseView {
 
     try {
       await this.app.fileManager.processFrontMatter(event.entry.file, (frontmatter) => {
-        frontmatter[startProperty.name] = preserveTime(frontmatter[startProperty.name], nextStart);
+        const fields = frontmatter as Record<string, unknown>;
+        fields[startProperty.name] = preserveTime(fields[startProperty.name], nextStart);
         if (duration > 0 && endProperty?.type === 'note') {
-          frontmatter[endProperty.name] = preserveTime(frontmatter[endProperty.name], nextEnd);
+          fields[endProperty.name] = preserveTime(fields[endProperty.name], nextEnd);
         }
       });
     } catch (error) {

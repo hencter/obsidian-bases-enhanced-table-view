@@ -43,7 +43,9 @@ export class GalleryView extends AtelierBaseView {
 
   onDataUpdated(): void {
     const shell = this.beginRender('ba-gallery-view');
-    shell.content.addClass('ba-card-size-' + String(this.config.get('cardSize') ?? 'comfortable'));
+    const cardSizeValue = this.config.get('cardSize');
+    const cardSize = typeof cardSizeValue === 'string' ? cardSizeValue : 'comfortable';
+    shell.content.addClass('ba-card-size-' + cardSize);
     this.renderContent();
   }
 

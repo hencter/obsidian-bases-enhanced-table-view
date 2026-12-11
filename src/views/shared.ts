@@ -190,22 +190,23 @@ export abstract class AtelierBaseView extends BasesView {
     }
 
     await this.app.fileManager.processFrontMatter(entry.file, (frontmatter) => {
-      const current = frontmatter[property.name];
+      const fields = frontmatter as Record<string, unknown>;
+      const current = fields[property.name];
 
       if (input.trim() === '') {
-        delete frontmatter[property.name];
+        delete fields[property.name];
         return;
       }
 
       if (Array.isArray(current)) {
-        frontmatter[property.name] = input.split(',').map((part) => part.trim()).filter(Boolean);
+        fields[property.name] = input.split(',').map((part) => part.trim()).filter(Boolean);
       } else if (typeof current === 'number') {
         const numberValue = Number(input);
-        frontmatter[property.name] = Number.isFinite(numberValue) ? numberValue : input;
+        fields[property.name] = Number.isFinite(numberValue) ? numberValue : input;
       } else if (typeof current === 'boolean' && (input === 'true' || input === 'false')) {
-        frontmatter[property.name] = input === 'true';
+        fields[property.name] = input === 'true';
       } else {
-        frontmatter[property.name] = input;
+        fields[property.name] = input;
       }
     });
   }
