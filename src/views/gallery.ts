@@ -126,6 +126,7 @@ export class GalleryView extends AtelierBaseView {
         const property = metadata.createDiv('ba-card-property');
         property.createDiv({ cls: 'ba-card-property-label', text: this.config.getDisplayName(propertyId) });
         const valueEl = property.createDiv('ba-card-property-value');
+        valueEl.addEventListener('click', (event) => event.stopPropagation());
         this.renderValue(valueEl, value);
         this.makeEditable(valueEl, entry, propertyId);
       });
